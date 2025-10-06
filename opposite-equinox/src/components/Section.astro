@@ -1,0 +1,42 @@
+---
+const { color, title, subtitle, id, showFooterContent } = Astro.props;
+// Definir la clase de textColor basada en la propiedad 'color'
+const textColor = `text-${color}`;
+// Se importa el componente FooterMenu para uso condicional en el pie de página
+import FooterMenu from './FooterMenu.astro';
+---
+
+<!-- Atributo personalizado para manejar color en el header dinámicamente -->
+<!-- Id dinámico para section, útil para anclar el código de este componente en otras partes -->
+<section class="landing-section bg-black h-screen w-screen text-center overflow-hidden relative"
+data-header-color={color} id={id}>
+
+  <div class="z-30 relative h-full flex flex-col">
+    <!-- Contenedor principal con z-index alto para estar por delante del fondo -->
+
+    <header>
+      <!-- Encabezado con título y subtítulo -->
+
+      <h2 class={`${textColor} pt-40 text-[40px] font-medium`}>
+        {title} <!-- Título dinámico -->
+      </h2>
+
+      <p class={`${textColor} text-sm`}>
+        {subtitle} <!-- Subtítulo dinámico -->
+      </p>
+    </header>
+
+    <footer class="flex flex-col flex-grow justify-end pb-20">
+      <!-- Pie de página que se ajusta al final del contenedor -->
+      <slot name="footer" />
+      <!-- Slot llamado 'footer' para contenido personalizado que se pase desde un componente padre -->
+
+      {showFooterContent && <FooterMenu />} <!-- Renderiza FooterMenu solo si el prop 'showFooterContent' es verdadero -->
+    </footer>
+  </div>
+
+  <!-- Contenedor de fondo que se sitúa detrás del contenido principal -->
+  <div class="absolute inset-0 z-10">
+    <slot name="background" /> <!-- Slot para contenido gráfico o visual de fondo -->
+  </div>
+</section>

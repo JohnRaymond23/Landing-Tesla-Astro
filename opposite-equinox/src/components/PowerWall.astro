@@ -1,0 +1,54 @@
+---
+import Section from "./Section.astro"
+---
+
+<Section
+  title="Solar y Powerwall"
+  subtitle="Energía para todos"
+  color="black"
+  id="powerwall">
+
+  <!-- especificaciones del slot llamado footer está en Section.astro -->
+  <div slot="footer" class="flex gap-x-6 mx-auto">
+    <a class="inline-block border-3 border-gray-800 bg-gray-800 text-sm rounded font-medium text-white px-16 py-2 transition-colors hover:border-gray-500 hover:bg-gray-500"
+      href="#">Saber más</a>
+  </div>
+
+  <img
+    slot="background"
+    alt="Solar y Powerwall"
+    class="h-full w-full object-cover object-center"
+    src="powerwall.avif"
+    id="bg-image-powerwall"/>
+</Section>
+
+<script>
+  // Función para detectar si el navegador es Microsoft Edge
+  // navigator.userAgent devuelve una cadena que contiene información sobre el navegador del usuario
+  // Se busca el substring "Edge" que corresponde al Edge antiguo basado en EdgeHTML
+  // También se busca "Edg", que es la cadena usada por el nuevo Edge basado en Chromium
+  function isEdge() {
+    if (
+      navigator.userAgent.indexOf("Edge") > -1 || // Si 'Edge' está presente en el userAgent
+      navigator.userAgent.indexOf("Edg") > -1     // o si 'Edg' está presente
+    ) {
+    // Si cualquiera de los dos substrings se encuentra, estamos usando Edge
+      return true; // Retorna verdadero si el navegador es Edge
+    } else {
+    // Si no está ninguno de los dos, no es Edge
+      return false; // Retorna falso si el navegador no es Edge
+    }
+  }
+
+  // Aquí se obtiene la referencia al elemento de imagen con id 'bg-image-powerwall'
+  let imageElement = document.querySelector(
+    "#bg-image-powerwall"
+  ) as HTMLImageElement
+
+  // Aquí se cambia la fuente de la imagen según el navegador: se usa .webp para Edge y .avif para otros
+  if (isEdge()) {
+    imageElement.src = "powerwall.webp"; // Asignar la imagen .webp si es Edge
+  } else {
+    imageElement.src = "powerwall.avif"; // Asignar la imagen .avif para otros navegadores
+  }
+</script>

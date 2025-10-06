@@ -1,0 +1,53 @@
+---
+import Section from "./Section.astro";
+---
+
+<Section
+  title="Model S"
+  subtitle="Programe una consulta virtual"
+  color="black"
+  id="model-s">
+
+  <div slot="footer" class="flex gap-x-6 mx-auto">
+    <a class="border-3 border-gray-600 bg-gray-600 text-sm rounded font-medium text-white px-12 py-2 inline-block transition-colors hover:border-gray-500 hover:bg-gray-500"
+      href="#">Pedido personalizado</a>
+    <a class="bg-white text-sm rounded font-medium px-12 py-2 transition-colors hover:bg-black hover:text-white inline-flex justify-center items-center text-black"
+      href="#">Saber más</a>
+  </div>
+
+  <img
+    slot="background"
+    alt="Model S"
+    class="h-full w-full object-cover object-center"
+    src="model-s.avif"
+    id="bg-image-models"/>
+</Section>
+
+<script>
+  // Función para detectar si el navegador es Microsoft Edge
+  // navigator.userAgent devuelve una cadena que contiene información sobre el navegador del usuario
+  // Se busca el substring "Edge" que corresponde al Edge antiguo basado en EdgeHTML
+  // También se busca "Edg", que es la cadena usada por el nuevo Edge basado en Chromium
+  function isEdge() {
+    if (
+      navigator.userAgent.indexOf("Edge") > -1 || // Si 'Edge' está presente en el userAgent
+      navigator.userAgent.indexOf("Edg") > -1     // o si 'Edg' está presente
+    ) {
+    // Si cualquiera de los dos substrings se encuentra, estamos usando Edge
+      return true; // Retorna verdadero si el navegador es Edge
+    } else {
+    // Si no está ninguno de los dos, no es Edge
+      return false; // Retorna falso si el navegador no es Edge
+    }
+  }
+
+  // Aquí se obtiene la referencia al elemento de imagen con id 'bg-image-models'
+  let imageElement = document.querySelector("#bg-image-models") as HTMLImageElement; 
+
+  // Aquí se cambia la fuente de la imagen según el navegador: se usa .webp para Edge y .avif para otros
+  if (isEdge()) {
+    imageElement.src = "model-s.webp"; // Asignar la imagen .webp si es Edge
+  } else {
+    imageElement.src = "model-s.avif"; // Asignar la imagen .avif para otros navegadores
+  }
+</script>

@@ -1,0 +1,115 @@
+<header id="landing-header" class="py-3 px-10 flex items-center fixed top-0 w-full justify-between z-40 text-white">
+  <!-- Imagen del logo de Tesla -->
+  <div class="flex flex-grow basis-0">
+    <a href="#">
+      <svg class="h-6 w-32" viewBox="0 0 342 35" xmlns="http://www.w3.org/2000/svg">
+        <path fill="currentColor" d="M0 .1a9.7 9.7 0 0 0 7 7h11l.5.1v27.6h6.8V7.3L26 7h11a9.8 9.8 0 0 0 7-7H0zm238.6 0h-6.8v34.8H263a9.7 9.7 0 0 0 6-6.8h-30.3V0zm-52.3 6.8c3.6-1 6.6-3.8 7.4-6.9l-38.1.1v20.6h31.1v7.2h-24.4a13.6 13.6 0 0 0-8.7 7h39.9v-21h-31.2v-7zm116.2 28h6.7v-14h24.6v14h6.7v-21h-38zM85.3 7h26a9.6 9.6 0 0 0 7.1-7H78.3a9.6 9.6 0 0 0 7 7m0 13.8h26a9.6 9.6 0 0 0 7.1-7H78.3a9.6 9.6 0 0 0 7 7m0 14.1h26a9.6 9.6 0 0 0 7.1-7H78.3a9.6 9.6 0 0 0 7 7M308.5 7h26a9.6 9.6 0 0 0 7-7h-40a9.6 9.6 0 0 0 7 7"></path>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Barra de navegación -->
+  <nav class="hidden xl:block sm:hidden">
+    <ul class="flex text-sm transition-colors duration-500 text-current font-medium space-x-6">
+      <li><a href="#model-s">Model S</a></li>
+      <li><a href="#model-3">Model 3</a></li>
+      <li><a href="#model-x">Model X</a></li>
+      <li><a href="#model-y">Model Y</a></li>
+      <li><a href="#powerwall">Powerwall</a></li>
+      <li><a href="#accesorios">Carga</a></li>
+    </ul>
+  </nav>
+
+  <nav class="flex flex-grow justify-end basis-0">
+    <ul class="flex text-sm transition-colors duration-500 text-current font-medium space-x-6">
+      <li class="hidden xl:block sm:hidden"><a href="#">Tienda</a></li>
+      <li class="hidden xl:block sm:hidden"><a href="#">Cuenta</a></li>
+      <li><a id="menu-btn" href="#">Menú</a></li>
+    </ul>
+  </nav>
+
+  <!-- Este bloque de código define un menú de navegación modal que se muestra en pantallas pequeñas (oculto en pantallas grandes) -->
+  <nav id="modal-menu" class="hidden xl:hidden flex flex-col bg-white fixed top-0 left-0 right-0 bottom-0">
+    <!-- Botón para cerrar el menú, que muestra un ícono de cierre -->
+    <button id="close-btn" class="w-screen flex justify-end p-5">
+      <img class="text-black h-6" src="/close-icon.svg" alt="close image">
+    </button>
+    <!-- Lista de enlaces de navegación, cada uno con un ícono de flecha -->
+    <ul class="flex flex-col mt-4">
+      <li><a class="hover:bg-slate-100 flex items-center" href="#home">Home <img class="h-5 ml-2" alt="arrow icon" src="/arrow-icon.svg"></a></li>
+      <li><a class="hover:bg-slate-100 flex items-center" href="#model-s">Model S <img class="h-5 ml-2" alt="arrow icon" src="/arrow-icon.svg"></a></li>
+      <li><a class="hover:bg-slate-100 flex items-center" href="#model-3">Model 3 <img class="h-5 ml-2" alt="arrow icon" src="/arrow-icon.svg"></a></li>
+      <li><a class="hover:bg-slate-100 flex items-center" href="#model-x">Model X <img class="h-5 ml-2" alt="arrow icon" src="/arrow-icon.svg"></a></li>
+      <li><a class="hover:bg-slate-100 flex items-center" href="#model-y">Model Y <img class="h-5 ml-2" alt="arrow icon" src="/arrow-icon.svg"></a></li>
+      <li><a class="hover:bg-slate-100 flex items-center" href="#powerwall">Powerwall <img class="h-5 ml-2" alt="arrow icon" src="/arrow-icon.svg"></a></li>
+      <li><a class="hover:bg-slate-100 flex items-center" href="#accesorios">Carga <img class="h-5 ml-2" alt="arrow icon" src="/arrow-icon.svg"></a></li>
+    </ul>
+  </nav>
+
+  <!-- Fondo del menú modal, que se muestra detrás del menú con un efecto de desenfoque -->
+  <div id="menu-backdrop" class="absolute bg-black/5 backdrop-blur-lg rounded transition-all duration-500 ease-in-out opacity-0 -z-10"></div>
+</header>
+
+<script>
+  // Selección de elementos del DOM
+  const menuBtn = document.getElementById('menu-btn') as HTMLElement; // Botón para abrir el menú, sobre todo cuando se minimiza la pantalla
+  const modalMenu = document.querySelector("#modal-menu") as HTMLElement; // Menú modal
+  const closeBtn = document.querySelector("#close-btn") as HTMLElement; // Botón para cerrar el menú
+  const menuItems = modalMenu.querySelectorAll('li > a'); // Enlaces dentro del menú
+  const menuBackDrop = document.querySelector("#menu-backdrop") as HTMLElement; // Fondo del menú
+  const listItem = document.querySelectorAll("#landing-header li");  // Elementos de la lista en el encabezado
+
+  // Función para alternar la visibilidad del menú modal
+  function toggleDropdownMenu() {
+    modalMenu.classList.toggle('hidden'); // Cambia la clase 'hidden' para mostrar/ocultar el menú
+  }
+
+  // Eventos para abrir y cerrar el menú
+  menuBtn.addEventListener('click', toggleDropdownMenu); // Abrir el menú al hacer clic en el botón (Menú)
+  closeBtn.addEventListener('click', toggleDropdownMenu); // Cerrar el menú al hacer clic en el botón de cierre
+  menuItems.forEach(item => item.addEventListener('click', toggleDropdownMenu)); // Cerrar el menú al seleccionar un enlace, y redireccionando a la sección especificada con el click
+
+  // Manejo de la visibilidad del fondo del menú al pasar el mouse sobre los elementos de la lista
+  listItem.forEach(item => {
+    item.addEventListener("mouseenter", () => {
+      const { left, top, width, height } = item.getBoundingClientRect(); // Obtener las dimensiones y posición del elemento
+      // Establecer las propiedades CSS del fondo del menú
+      menuBackDrop.style.setProperty("--left", `${left}px`);
+      menuBackDrop.style.setProperty("--top", `${top}px`);
+      menuBackDrop.style.setProperty("--width", `${width}px`);
+      menuBackDrop.style.setProperty("--height", `${height}px`);
+      menuBackDrop.style.opacity = "1"; // Mostrar el fondo
+      menuBackDrop.style.visibility = "visible";  // Asegurar que el fondo sea visible
+    });
+
+    item.addEventListener("mouseleave", () => {
+      menuBackDrop.style.opacity = "0"; // Ocultar el fondo
+      menuBackDrop.style.visibility = "hidden"; // Asegurar que el fondo no sea visible
+    });
+  });
+
+  // Observador para cambiar el color del encabezado al hacer scroll, dependiendo de la sección donde el usuario se encuentre
+  const headerEl = document.querySelector("#landing-header") as HTMLElement; // Elemento del encabezado
+  const observerOptions = {
+    root: null, // Esta parte establece que el área de observación es el viewport del navegador (la ventana visible), sin un contenedor específico
+    rootMargin: "0px", // No se aplica margen adicional alrededor del área de observación
+    threshold: 0.9, // La función se activará cuando al menos el 90% del elemento sea visible en la pantalla
+  };
+
+  // Se crea un nuevo IntersectionObserver para observar las secciones
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      // Si la sección es visible
+      if (entry.isIntersecting) {
+        const color = entry.target.getAttribute("data-header-color"); // Obtener el color del atributo
+        headerEl.style.color = color; // Cambiar el color del encabezado
+      }
+    });
+  }, observerOptions); //Constante observerOptions
+
+  // Esta línea de código selecciona todas las secciones con la clase 'landing-section'
+  const sectionElements = document.querySelectorAll(".landing-section");
+
+  //Con esta línea de código se inicia la observación de cada sección para detectar su visibilidad en pantalla
+  sectionElements.forEach(section => observer.observe(section));
+</script>

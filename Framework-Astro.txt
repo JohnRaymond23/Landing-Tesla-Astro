@@ -1,0 +1,70 @@
+Framework Astro
+
+Nota: se necesita node.js
+----------------------------------------------------------------------------------------------------------------
+En la consola Windows Powershell:
+
+1. npm create astro@latest
+
+2. Where should we create your new project?
+         ./opposite-equinox
+
+3. Entrar a la carpeta con el comando cd opposite-equinox/
+
+Ruta: C:\Windows\system32\opposite-equinox> 
+
+Nota: opposite-equinox (carpeta/nombre del proyecto) estará en la carpeta system32
+
+4. Ejecutar el comando npm run dev
+
+Localhost: http://localhost:4321/
+Nota: Trabajar con el símbolo del sistema (ejecutar como administrador).
+
+----------------------------------------------------------------------------------------------------------------
+
+Instalar extensión "Astro" en Visual Studio Code y "Tailwind CSS IntelliSense"
+
+----------------------------------------------------------------------------------------------------------------
+
+Tailwind en Astro:
+npx astro add tailwind
+
+- You must import your Tailwind stylesheet, e.g. in a shared layout: src/layouts/Layout.astro
+
+---
+import './src/styles/global.css'
+---
+
+Nota: Crear en la ruta de proyecto dentro de src, la carpeta styles para que se genere dentro de esa carpeta el archivo global.css
+
+----------------------------------------------------------------------------------------------------------------
+
+instala Tailwind CSS en Windows Powershell y sus dependencias ejecutando:
+npm install -D tailwindcss postcss autoprefixer
+
+Ejecuta el siguiente comando en la terminal para crear el archivo tailwind.config.js y postcss.config.js:
+npx tailwindcss init -p
+
+Instalar paquete:
+npm install @astrojs/tailwind
+
+----------------------------------------------------------------------------------------------------------------
+
+Conflicto con dependencias y versiones:
+
+Consultar versiones: npm show @astrojs/tailwind versions --json
+
+Instalar versiones más recientes: 
+npm install astro@latest
+npm install tailwindcss@latest
+
+npm update
+
+En caso de que se quiera forzar la instalación:
+npm install @astrojs/tailwind --force / npm install @astrojs/tailwind --legacy-peer-deps
+
+Ejemplo de versiones que no entran en conflicto:
+    "@astrojs/tailwind": "^3.1.3",
+    "astro": "^2.10.15",
+    "tailwindcss": "^3.3.2"
+
